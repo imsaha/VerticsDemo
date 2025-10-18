@@ -1,0 +1,1 @@
+export const PREVIEWABLE_TYPES = ['pdf', 'png', 'jpg', 'jpeg'];

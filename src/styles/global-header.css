@@ -1,0 +1,103 @@
+:root {
+  --header-bg-light: #fff;
+  --header-bg-dark: #23232bff;
+  --header-border-light: #e5e7eb;
+  --header-border-dark: #333;
+  --header-text-light: #222;
+  --header-text-dark: #fff;
+  --header-profile-bg-light: rgba(0,0,0,0.02);
+  --header-profile-bg-dark: rgba(255,255,255,0.04);
+  --header-profile-avatar-light: #f5f7fa;
+  --header-profile-avatar-dark: #18181c;
+  --header-height: 48px;
+  --header-padding-x: 8px;
+  --header-title-size: 15px;
+  --header-gap: 8px;
+  --header-font-family: 'Inter', system-ui, sans-serif;
+}
+
+.header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 1px 4px 0 rgba(0,0,0,0.04);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header-height);
+  padding: 0 var(--header-padding-x);
+  background: var(--header-bg-light);
+  border-bottom: 1px solid var(--header-border-light);
+  transition: background 0.2s, border-color 0.2s;
+  font-family: var(--header-font-family);
+}
+
+.header-bar.dark {
+  background: var(--header-bg-dark);
+  border-bottom: 1px solid var(--header-border-dark);
+}
+
+.header-title {
+  font-size: var(--header-title-size);
+  font-weight: 600;
+  color: var(--header-text-light);
+  font-family: var(--header-font-family);
+}
+
+.header-bar.dark .header-title {
+  color: var(--header-text-dark);
+}
+
+.header-profile {
+  display: flex;
+  align-items: center;
+  gap: var(--header-gap);
+  cursor: pointer;
+  background: var(--header-profile-bg-light);
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background 0.2s;
+  font-family: var(--header-font-family);
+}
+
+.header-bar.dark .header-profile {
+  background: var(--header-profile-bg-dark);
+}
+
+.header-avatar {
+  background: var(--header-profile-avatar-light) !important;
+  color: var(--header-text-light) !important;
+  width: 24px !important;
+  height: 24px !important;
+  font-size: 12px !important;
+}
+
+.header-bar.dark .header-avatar {
+  background: var(--header-profile-avatar-dark) !important;
+  color: var(--header-text-dark) !important;
+}
+
+.header-icon {
+  color: var(--header-text-light);
+  font-size: 16px !important;
+}
+
+.header-bar.dark .header-icon {
+  color: var(--header-text-dark);
+}
+
+
+/* taller switch track */
+.ant-switch.ant-switch-small {
+  height: 24px;
+  border-radius: 14px;
+  padding: 0 8px;
+}
+
+/* bigger handle */
+.ant-switch.ant-switch-small .ant-switch-handle {
+  width: 20px;
+  height: 20px;
+  top: 2px;
+}
+

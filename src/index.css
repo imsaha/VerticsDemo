@@ -1,0 +1,778 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Enable dark mode background and text globally */
+html.dark body {
+  @apply bg-gray-900 text-white;
+}
+
+/* @font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+} */
+
+:root {
+  --primary-color: #a53a74;
+  --font-family: "Inter";
+  /* table font */
+  --font-size-base: 13px;
+  /* whole erp font size */
+  --font-size-small: 12px;
+  --font-size-large: 16px;
+  --border-radius: 8px;
+  --padding-base: 8px;
+  --padding-tight: 4px;
+  --gap-base: 8px;
+  /* ERP typography */
+  --erp-heading-color: rgb(99, 97, 97);
+  --erp-muted-color: rgb(138, 145, 158);
+  --erp-heading-weight: 700;
+  --erp-text-weight: 500;
+  --erp-heading-lineheight: 1.2;
+  --erp-text-lineheight: 1.5;
+  --erp-h1-size: 2.25rem;
+  --erp-h2-size: 1.5rem;
+  --erp-h3-size: 1.25rem;
+  --erp-h4-size: 1.125rem;
+  --erp-h5-size: 1rem;
+  --erp-h6-size: 0.875rem;
+}
+
+body,
+html {
+  color: #1a1a1a;
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--erp-text-lineheight);
+  letter-spacing: 0.01em;
+  background: #f5f7fa;
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+.erp-h1 {
+  font-size: var(--erp-h1-size);
+  font-weight: var(--erp-heading-weight);
+  color: var(--erp-heading-color);
+  line-height: var(--erp-heading-lineheight);
+  margin: 0 0 12px 0;
+}
+h2,
+.erp-h2 {
+  font-size: var(--erp-h2-size);
+  font-weight: var(--erp-heading-weight);
+  color: var(--erp-heading-color);
+  line-height: var(--erp-heading-lineheight);
+  margin: 0 0 10px 0;
+}
+h3,
+.erp-h3 {
+  font-size: var(--erp-h3-size);
+  font-weight: var(--erp-heading-weight);
+  color: var(--erp-heading-color);
+  line-height: var(--erp-heading-lineheight);
+  margin: 0 0 8px 0;
+}
+h4,
+.erp-h4 {
+  font-size: var(--erp-h4-size);
+  font-weight: var(--erp-heading-weight);
+  color: var(--erp-heading-color);
+  line-height: var(--erp-heading-lineheight);
+  margin: 0 0 6px 0;
+}
+h5,
+.erp-h5 {
+  font-size: var(--erp-h5-size);
+  font-weight: var(--erp-heading-weight);
+  color: var(--erp-heading-color);
+  line-height: var(--erp-heading-lineheight);
+  margin: 0 0 4px 0;
+}
+h6,
+.erp-h6 {
+  font-size: var(--erp-h6-size);
+  font-weight: var(--erp-heading-weight);
+  color: var(--erp-heading-color);
+  line-height: var(--erp-heading-lineheight);
+  margin: 0 0 2px 0;
+}
+.erp-muted,
+.text-muted,
+.ant-typography-secondary {
+  color: var(--erp-muted-color) !important;
+  font-weight: 400 !important;
+}
+.erp-text,
+.ant-typography {
+  font-size: var(--font-size-base);
+  font-weight: 500 !important;
+  color: #222;
+  line-height: var(--erp-text-lineheight);
+}
+
+/* Compact AntD overrides */
+.ant-btn,
+.ant-input,
+.ant-select-selector,
+.ant-picker,
+.ant-switch,
+.ant-table,
+.ant-menu,
+.ant-form-item {
+  font-family: var(--font-family) !important;
+  font-size: var(--font-size-base) !important;
+}
+.ant-btn,
+.ant-input,
+.ant-select-selector,
+.ant-picker,
+.ant-switch {
+  height: 22px !important;
+  padding: 0 var(--padding-base) !important;
+  border-radius: var(--border-radius) !important;
+  margin-top: 4px;
+}
+/* .ant-form-item {
+  margin-bottom: var(--padding-base) !important;
+} */
+.ant-table-thead > tr > th,
+.ant-table-tbody > tr > td {
+  padding: var(--padding-tight) var(--padding-base) !important;
+  font-size: var(--font-size-small) !important;
+}
+.ant-menu-item,
+.ant-menu-submenu-title {
+  padding: 0 var(--padding-base) !important;
+  height: 32px !important;
+  font-size: var(--font-size-base) !important;
+}
+
+/* Compact custom input group */
+.custom-input-group {
+  padding: var(--padding-tight) var(--padding-base) !important;
+  height: 26px !important;
+  gap: var(--gap-base) !important;
+}
+.input-label {
+  font-size: var(--font-size-small) !important;
+  min-width: 100px !important;
+  margin: 0 !important;
+}
+
+/* Compact project code group */
+.formLabel,
+.formInput,
+.formSelect .ant-select-selector {
+  font-size: var(--font-size-small) !important;
+  line-height: 22px !important;
+  padding: 0 var(--padding-tight) !important;
+}
+
+/* Compact modal and popup */
+.feedback-modal .ant-modal-content,
+.custom-confirm-modal .ant-modal-content {
+  border-radius: var(--border-radius) !important;
+  padding: var(--padding-base) !important;
+}
+
+/* Compact table header */
+.ant-table-thead > tr > th,
+thead.bg-gray-200 > tr > th {
+  background-color: #a53a74 !important;
+  color: #fff !important;
+  font-size: var(--font-size-base) !important;
+  padding: var(--padding-tight) var(--padding-base) !important;
+}
+
+/* Remove extra spacing from all containers */
+* {
+  box-sizing: border-box;
+}
+
+/* Remove default margins from headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0 0 4px 0;
+  font-weight: 600;
+}
+
+/* Tighten up lists */
+ul,
+ol {
+  margin: 0 0 4px 16px;
+  padding: 0;
+}
+
+/* Tighten up forms */
+form {
+  margin: 0;
+  padding: 0;
+}
+
+/* Tighten up card and panel spacing */
+.ant-card-body,
+.ant-collapse-content-box {
+  padding: var(--padding-base) !important;
+}
+
+/* Compact avatar */
+.ant-avatar {
+  width: 28px !important;
+  height: 28px !important;
+  font-size: var(--font-size-small) !important;
+}
+
+/* Compact spacing for all flex containers */
+.flex,
+[class*="flex"] {
+  gap: var(--gap-base) !important;
+}
+
+/* Only keep custom styles for non-AntD or layout-specific elements below */
+
+/* Table header styles for both AntD and custom tables */
+.ant-table-thead > tr > th,
+thead.bg-gray-200 > tr > th {
+  background-color: #a53a74 !important;
+  color: #fff !important;
+}
+.custom-login-button {
+  background-color: #a53a74 !important;
+  border-color: #a53a74 !important;
+  color: #fff !important;
+  height: 36px !important;
+  border-radius: 4px !important;
+}
+
+.custom-login-button:hover,
+.custom-login-button:focus {
+  background-color: #9c0f57 !important;
+  border-color: #9c0f57 !important;
+}
+
+.formGroup {
+  display: flex;
+  width: 100%;
+  border: 1px solid #d9d9d9;
+  border-radius: 0px;
+  overflow: hidden;
+}
+
+/* .formLabel {
+  background-color: #f0f0f5;
+  color: #3f3e3e;
+  padding: 0 10px;
+  line-height: 20px;
+  white-space: nowrap;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+} */
+.formLabel {
+  width: 155px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #3f3e3e;
+  background-color: #f0f0f5;
+  padding: 0 10px;
+  line-height: 20px;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+}
+
+
+.formLabels {
+  width: 120px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #3f3e3e;
+  background-color: #f0f0f5;
+  padding: 0 10px;
+  line-height: 20px;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+}
+
+.formInput {
+  flex: 1;
+  border: none;
+  padding: 0 10px !important;
+  line-height: 20px !important;
+  font-weight: 400;
+  outline: none;
+  background-color: #fff;
+  border-left: 1px solid #ded7d7;
+  border-radius: 0;
+  font-size: 12px;
+  height: 20px !important;
+  border-radius: 0px !important;
+}
+
+.formSelect {
+  flex: 1;
+  border-left: 1px solid #ded7d7;
+  border-radius: 0 20px 20px 0;
+  background-color: #fff;
+}
+
+.formSelect .ant-select-selector {
+  height: 20px !important;
+  border: none !important;
+  border-radius: 0 20px 20px 0 !important;
+  display: flex;
+  align-items: center;
+  padding: 0 5px !important;
+}
+
+/* .ant-form-item {
+  width: 100%;
+  height: 1px;
+}
+
+.ant-form-item-explain-error {
+  margin-top: -10px;
+} */
+
+.ant-select-single {
+  font-size: 14px;
+  height: 20px;
+}
+
+.ant-input-number {
+  height: 22px !important;
+  font-size: 12px;
+  border-radius: 0 !important;
+  border: none !important;
+  background-color: #fff !important;
+}
+
+.dark .ant-input-number {
+  height: 22px !important;
+  font-size: 14px;
+  border-radius: 0 !important;
+  border: none !important;
+  background-color: #0000 !important;
+  color: #fff !important;
+}
+
+.ant-input-number-input {
+  line-height: 10px;
+  /* padding: 0 -1px; */
+  padding: 2.5px 0px !important;
+}
+
+.dark .ant-input-number-input {
+  line-height: 10px;
+  /* padding: 0 -1px; */
+  padding: 2.5px 0px !important;
+  color: #fff !important;
+}
+
+.dark .formLabel {
+  background-color: #2e2e2e; /* darker background */
+  color: #f0f0f0; /* light text */
+}
+
+.dark .formInput {
+  background-color: #1e1e1e !important;
+  color: #ffffff;
+  border-left: 1px solid #444;
+}
+
+.dark .formGroup {
+  border: 1px solid #444;
+}
+
+.ant-col {
+  margin-top: -9px;
+  margin-bottom: 0px;
+}
+
+.dark .ant-collapse-header-text {
+  color: white;
+}
+
+.dark table th {
+  color: white;
+}
+
+.dark .ant-picker-body {
+  color: white;
+}
+
+/* message popup styles */
+/* feedback‑modal = every popup from the helper */
+.feedback-modal .ant-modal-content {
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.feedback-modal.success .ant-modal-header {
+  background: #f6ffed;
+}
+.feedback-modal.error .ant-modal-header {
+  background: #fff2f0;
+}
+.custom-confirm-modal .ant-modal-content {
+  background-color: #fefefe;
+  border-radius: 10px;
+}
+
+.custom-confirm-modal .ant-modal-title {
+  color: #ff4d4f;
+  font-weight: bold;
+}
+
+.custom-confirm-modal .ant-modal-body {
+  font-size: 16px;
+}
+
+.ant-radio {
+  font-size: 12px;
+}
+.ant-radio-inner {
+  margin: 0 8px;
+}
+.ant-radio-label {
+  padding: 0;
+}
+
+/* Icon-only button style for compact action buttons */
+.icon-btn {
+  background: none;
+  border: none;
+  padding: 4px;
+  border-radius: 6px;
+  color: #444;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+  cursor: pointer;
+}
+.icon-btn:hover:not(:disabled) {
+  background: #f0f0f0;
+  color: var(--primary-color);
+}
+.icon-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Compact table row and cell styles */
+.compact-table {
+  border-collapse: collapse;
+}
+.compact-th,
+.compact-td {
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+  font-size: 13px !important;
+  min-height: 28px !important;
+  height: 28px !important;
+  line-height: 1.2 !important;
+}
+.compact-tr {
+  min-height: 28px !important;
+  height: 28px !important;
+}
+
+.erp-compact-table th,
+.erp-compact-table td {
+  padding: 2px 8px !important;
+  height: 16px !important;
+  /* min-height: 16px !important; */
+  line-height: 18px !important;
+  font-size: 13px !important;
+  font-weight: 300 !important;
+}
+
+.erp-compact-table tr {
+  height: 26px !important;
+  min-height: 22px !important;
+}
+
+.erp-compact-table button,
+.erp-compact-table svg,
+.erp-compact-table input {
+  min-height: 18px !important;
+  height: 22px !important;
+  padding: 0 !important;
+  font-size: 13px !important;
+}
+
+/* Normalize TopMenu (horizontal AntD menu) font and spacing to match Sidebar */
+/* .ant-menu-horizontal {
+  font-family: system-ui, sans-serif;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.5 !important;
+} */
+
+.cancelButton {
+  border: 1px solid rgb(168, 168, 168) !important;
+  background: rgb(168, 168, 168) !important;
+  color: #fff !important; /* changed from #0000 to #000 */
+}
+
+.submitButton {
+  border: 1px solid #a53a74 !important;
+  background: #a53a74 !important;
+  color: #fff !important; /* changed from #0000 to #000 */
+  box-shadow: none;
+}
+
+.newButton {
+  border: 1px solid gray !important;
+  background: gray !important;
+  color: #fff !important; /* changed from #0000 to #000 */
+}
+.updatePrintButton {
+  border: 1px solid #ed0c50 !important;
+  background: #ed0c50 !important;
+  color: #fff !important; /* changed from #0000 to #000 */
+}
+
+.propertyinquirydetails {
+  margin-top: 7px !important;
+}
+
+.propertyinquirydetails-row {
+  margin-top: 11px !important;
+}
+
+.dark .toolbar {
+  background: #1a1a1a !important;
+  border: 1px solid #1a1a1a;
+}
+
+/* toolbar.css */
+.toolbar .anticon {
+  color: #a53a74 !important;
+}
+
+.dark .toolbar .anticon {
+  color: #fff !important;
+}
+
+.ant-btn-dashed {
+  color: #b41165;
+  border-color: #b41165;
+  background: #fff;
+}
+.ant-collapse-content {
+  padding-top: 10px;
+}
+
+.bannerbackground {
+  background-color: rgb(232 235 239) !important;
+}
+
+.tanstack-table {
+  border-collapse: collapse;
+}
+.tanstack-table th,
+.tanstack-table td {
+  border-bottom: 1px solid #ddd;
+}
+
+.ant-tabs .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  /* background: #b31166; */
+  background-color: #e5e7eb;
+  padding: 6px;
+  color: #000;
+}
+
+.dark .ant-picker-cell-inner {
+  color: #fff !important;
+}
+
+.dark
+  :where(.css-dev-only-do-not-override-11p1xmc).ant-picker-dropdown
+  .ant-picker-cell-in-view.ant-picker-cell-today
+  .ant-picker-cell-inner::before {
+  border: 1px solid #fff !important;
+}
+
+.dark .ant-select-single {
+  background-color: #000;
+}
+.simple-bw-table {
+  border-collapse: collapse;
+  width: 100%;
+  background: white;
+}
+
+.simple-bw-table thead tr th,
+.simple-bw-table tbody tr td {
+  border: 1px solid black;
+  padding: 8px;
+  color: black;
+  background: white;
+  text-align: left;
+  font-weight: normal;
+}
+
+.simple-bw-table tbody tr:hover {
+  background: white !important; /* remove hover highlight */
+}
+
+.ant-collapse {
+  width: 100%;
+}
+
+/* .ant-collapse-expand-icon {
+  float: inline-end;
+} */
+/* Optional styling override */
+.custom-form-item .ant-form-item-label > label {
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.custom-form-item .ant-select-selector {
+  height: 32px;
+  align-items: center;
+}
+
+.custom-form-item .ant-form-item-explain-error {
+  font-size: 12px;
+  margin-top: 4px;
+}
+/* calendar styles */
+.ant-picker-cell {
+  border: 1px solid #f0f0f0;
+}
+
+.ant-picker-cell:hover {
+  background-color: #fafafa;
+}
+.ant-btn-default {
+  color: #b41165;
+  border-color: #b41165;
+  background: #fff;
+}
+.anticon{
+    color: #b41165;
+  border-color: #b41165;
+  /* background: #fff; */
+}
+.eyeicon
+{
+  font-size: 15px;
+  margin-top: 3px;
+}
+
+.error-input {
+  border: 1px solid #ff4d4f !important; /* AntD error red */
+  border-radius: 6px;
+}
+
+.form-inputs
+{
+  border: 1px solid #e5e7eb !important;
+  border-radius: 8px !important;
+}
+
+.form-inputs:hover
+{
+  border: 1px solid #e5e7eb !important;
+}
+
+/* .row-has-error td {
+  background-color: #fff1f0 !important;
+} */
+  .ant-btn-primary {
+  color: #fff;
+  border-color: #b41165;
+  background: #b41165;
+}
+
+.ant-select-selection-item
+{
+  color: #000;
+}
+
+
+/* Entire row highlight for W */
+.row-attendance-w {
+  background-color: #ffe0e0; /* light red/pink */
+}
+
+/* Entire row highlight for H */
+.row-attendance-h {
+  background-color: #e0f7ff; /* light blue */
+}
+
+
+.ant-input-number-disabled
+ {
+  background-color:rgba(0, 0, 0, 0.04) !important; /* Light gray */
+  color: rgba(0, 0, 0, 0.25) !important; /* Optional: darker text color */
+  cursor: not-allowed !important; /* Optional: change cursor */
+}
+
+
+.ant-space-gap-row-middle {
+    row-gap: 7px;
+}
+
+
+/* Input password styling */
+/* Make Password input look like your other .formInput */
+/* Wrapper of password input */
+.formInput.ant-input-affix-wrapper {
+  flex: 1;
+  border: none !important;
+  border-left: 1px solid #ded7d7 !important;
+  border-radius: 0 !important;
+  background-color: #fff !important;
+  height: 20px !important;       /* match other inputs */
+  padding: 0 10px !important;    /* horizontal padding */
+  display: flex;
+  align-items: center;           /* vertical centering of inner input */
+  font-size: 12px !important;
+  line-height: 20px !important;
+}
+
+/* Inner input inside password wrapper */
+.formInput.ant-input-affix-wrapper input.ant-input {
+  border: none !important;
+  box-shadow: none !important;
+  height: 100% !important;
+  font-size: 12px !important;
+  line-height: 20px !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+/* Eye icon styling */
+.formInput.ant-input-affix-wrapper .ant-input-suffix {
+  color: #a53a74; /* theme color */
+  display: flex;
+  align-items: center;          /* vertically center eye icon */
+  margin-left: 4px;
+}
+
+.formInput.ant-input-affix-wrapper .anticon {
+  font-size: 15px;
+}

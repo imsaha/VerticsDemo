@@ -1,0 +1,177 @@
+import React, { useEffect, useState } from "react";
+import { Layout, Menu, Avatar, Typography } from "antd";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "@tanstack/react-router";
+import { useAppSelector } from "../hooks/redux";
+import baseConfig from "../config/baseConfig";
+import logoWhite from "../assets/logoWhite.png";
+import logoDark from "../assets/logoDark.png";
+import logoSmallDark from "../assets/logoSmallDark.png";
+import logoSmallWhite from "../assets/logoSmallWhite.png";
+import "../styles/global-header.css";
+
+import {
+  UserOutlined,
+  LayoutOutlined,
+  FileTextOutlined,
+  DashboardOutlined,
+  TeamOutlined,
+  SettingOutlined,
+  ShopOutlined,
+  BarChartOutlined,
+  FolderOutlined,
+} from "@ant-design/icons";
+
+import type { Module, MenuItem, Screen } from "../types/app";
+
+const { Sider } = Layout;
+const { Text } = Typography;
+
+const iconMap: Record<string, React.ReactNode> = {
+  dashboard: <DashboardOutlined />,
+  users: <TeamOutlined />,
+  settings: <SettingOutlined />,
+  inventory: <ShopOutlined />,
+  reports: <BarChartOutlined />,
+  documents: <FolderOutlined />,
+  layout: <LayoutOutlined />,
+};
+const defaultScreenIcon = <FileTextOutlined />;
+
+interface SidebarProps {
+  onModuleSelect: (module: Module) => void;
+}
+
+const Sidebar: React.FC<SidebarProps> = ({ onModuleSelect }) => {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { user } = useAppSelector((state) => state.auth);
+  const { sidebarCollapsed, theme } = useAppSelector((state) => state.app);
+
+  const [modules, setModules] = useState<Module[]>([]);
+  const [selectedKeys, setSelectedKeys] = useState<string[]>([]);
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (!token) return;
+
+    fetch(`${baseConfig.baseURL}/api/Menu/UserMenu`, {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    })
+      .then((res) => res.json())
+      .then((data: Module[]) => {
+        setModules(data);
+      })
+      .catch((err) => {
+        console.error("Failed to load menu:", err);
+        setModules([]);
+      });
+  }, []);
+
+  const moduleMenuItems = modules.map((module) => ({
+    key: `module-${module.moduleId}`,
+    icon: iconMap[module.moduleName.toLowerCase()] || <LayoutOutlined />,
+    label: module.moduleName,
+  }));
+
+  const handleMenuClick = ({ key }: { key: string }) => {
+    const moduleId = parseInt(key.replace("module-", ""));
+    const selectedModule = modules.find((m) => m.moduleId === moduleId);
+    if (selectedModule) {
+      setSelectedKeys([key]);
+      localStorage.setItem("currentModuleName", selectedModule.moduleName);
+      onModuleSelect(selectedModule);
+    }
+  };
+
+  return (
+    <Sider
+      trigger={null}
+      collapsible
+      collapsed={sidebarCollapsed}
+      theme="light"
+      className={`h-screen sticky top-0 shadow-2xl font-sans border-r bg-white border-[#e5e7eb] ${
+        theme === "dark" ? "dark bg-[#23232b] border-[#333]" : ""
+      }`}
+      width={250}
+      collapsedWidth={80}
+      style={{
+        background:
+          theme === "dark" ? "var(--header-bg-dark)" : "var(--header-bg-light)",
+        borderRight: `1px solid ${
+          theme === "dark"
+            ? "var(--header-border-dark)"
+            : "var(--header-border-light)"
+        }`,
+        fontFamily: "'Inter', system-ui, sans-serif",
+        fontSize: "13px",
+        color: theme === "dark" ? "#fff" : "#000", // text color
+        fontWeight: 500,
+      }}
+    >
+      <div
+        className="p-2 border-b"
+        style={{
+          borderBottom: `1px solid ${theme === "dark" ? "#333" : "#e5e7eb"}`,
+        }}
+      >
+        <div
+          className="flex items-center justify-center cursor-pointer"
+          onClick={() => navigate({ to: "/dashboard" })} //todo
+        >
+          {!sidebarCollapsed ? (
+            <img
+              src={theme === "dark" ? logoWhite : logoDark}
+              alt="Logo"
+              className="h-11 object-contain"
+            />
+          ) : (
+            <img
+              src={theme === "dark" ? logoSmallWhite : logoSmallDark}
+              alt="Logo Icon"
+              className="h-9 object-contain m-1"
+            />
+          )}
+        </div>
+      </div>
+      {/* Menu Heading */}
+      {!sidebarCollapsed && (
+        <div style={{ marginTop: 16, marginLeft: 14, marginBottom: 3 }}>
+          <span
+            style={{
+              color: "#888",
+              fontWeight: 500,
+              fontSize: 14,
+              letterSpacing: 1,
+            }}
+          >
+            Menu
+          </span>
+        </div>
+      )}
+      {/* Navigation Menu */}
+      <div
+        className="flex-1 overflow-y-auto"
+        style={{ marginTop: sidebarCollapsed ? 2 : 6 }}
+      >
+        <Menu
+          mode="inline"
+          selectedKeys={selectedKeys}
+          items={moduleMenuItems}
+          onClick={handleMenuClick}
+          className="border-r-0 bg-transparent sidebar-menu"
+          style={{
+            padding: 0,
+          }}
+          // theme="light"
+          inlineIndent={16}
+        />
+      </div>
+    </Sider>
+  );
+};
+
+export default Sidebar;

@@ -1,0 +1,24 @@
+.option-header,
+.option-row {
+  display: grid;
+  padding: 4px 8px;          /* reduce top/bottom padding to 0 */
+  align-items: center;
+  line-height: 1;        /* reduce height of text line */
+  font-size: 12px;          /* optional: smaller font */
+}
+.option-header {
+  font-weight: bold;
+  background: #fafafa;
+  border-bottom: 1px solid #eee;
+}
+
+.option-row:hover {
+  background: #e6f7ff;
+}
+
+.cell {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 2px;
+}
